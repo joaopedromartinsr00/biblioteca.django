@@ -1,0 +1,32 @@
+{% extends "global/base.html" %}
+{% block content %}
+<main class="container page">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Listagem de empréstimos</h1>
+      <p class="page-subtitle">Acompanhe os empréstimos de livros.</p>
+    </div>
+    <a href="{% url 'emprestimos:emprestimo-create' %}" class="btn btn-primary">+ Novo</a>
+  </div>
+  <section class="card">
+    <div class="table-wrapper">
+      <table class="tabela">
+        <thead><tr><th>Leitor</th><th>Livro</th><th>Empréstimo</th><th>Devolução</th><th>Status</th><th class="col-acoes">Ações</th></tr></thead>
+        <tbody>
+          {% for item in emprestimos %}
+          <tr>
+            <td>{{ item.leitor }}</td><td>{{ item.livro }}</td><td>{{ item.data_emprestimo|date:'d/m/Y' }}</td><td>{{ item.data_devolucao|date:'d/m/Y' }}</td><td><span class="badge">{{ item.get_status_display }}</span></td>
+            <td class="col-acoes">
+              <a href="{% url 'emprestimos:emprestimo-update' item.pk %}" class="btn btn-primary btn-sm">Editar</a>
+              <a href="{% url 'emprestimos:emprestimo-delete' item.pk %}" class="btn btn-danger btn-sm">Excluir</a>
+            </td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="6" class="vazio">Nada cadastrado ainda.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+{% endblock %}

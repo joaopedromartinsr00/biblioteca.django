@@ -1,0 +1,10 @@
+{% extends "global/base.html" %}
+{% block content %}
+<main class="container page">
+  <section class="card form-card">
+    <div class="page-header"><h1 class="page-title">{{ titulo }}</h1></div>
+    <p class="page-subtitle">Preencha os dados abaixo.</p>
+    {% include "partials/_formulario.html" %}
+  </section>
+</main>
+{% endblock %}

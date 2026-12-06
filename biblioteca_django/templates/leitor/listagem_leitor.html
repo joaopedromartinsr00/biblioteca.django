@@ -1,0 +1,32 @@
+{% extends "global/base.html" %}
+{% block content %}
+<main class="container page">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Listagem de leitores</h1>
+      <p class="page-subtitle">Gerencie os leitores cadastrados.</p>
+    </div>
+    <a href="{% url 'emprestimos:leitor-create' %}" class="btn btn-primary">+ Novo</a>
+  </div>
+  <section class="card">
+    <div class="table-wrapper">
+      <table class="tabela">
+        <thead><tr><th>Nome</th><th>E-mail</th><th>Telefone</th><th class="col-acoes">Ações</th></tr></thead>
+        <tbody>
+          {% for item in leitores %}
+          <tr>
+            <td>{{ item.nome }}</td><td>{{ item.email }}</td><td>{{ item.telefone }}</td>
+            <td class="col-acoes">
+              <a href="{% url 'emprestimos:leitor-update' item.pk %}" class="btn btn-primary btn-sm">Editar</a>
+              <a href="{% url 'emprestimos:leitor-delete' item.pk %}" class="btn btn-danger btn-sm">Excluir</a>
+            </td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="4" class="vazio">Nada cadastrado ainda.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+{% endblock %}

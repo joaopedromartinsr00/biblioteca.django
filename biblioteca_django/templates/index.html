@@ -1,0 +1,15 @@
+{% extends "global/base.html" %}
+{% block content %}
+<main class="container page">
+  <section class="card">
+    <h1 class="page-title">Sistema de Biblioteca</h1>
+    <p class="page-subtitle">Cadastre autores, livros, leitores e controle os empréstimos.</p>
+    <div class="atalhos">
+      <a class="btn btn-primary" href="{% url 'acervo:autor-list' %}">Autores</a>
+      <a class="btn btn-primary" href="{% url 'acervo:livro-list' %}">Livros</a>
+      <a class="btn btn-primary" href="{% url 'emprestimos:leitor-list' %}">Leitores</a>
+      <a class="btn btn-primary" href="{% url 'emprestimos:emprestimo-list' %}">Empréstimos</a>
+    </div>
+  </section>
+</main>
+{% endblock %}

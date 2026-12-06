@@ -1,0 +1,36 @@
+:root { --marrom: #3b2f2f; --dourado: #8a5a2b; --fundo: #f4f1ea; --perigo: #b33a3a; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; background: var(--fundo); color: #222; }
+.container { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+.header { background: var(--marrom); }
+.header-container { display: flex; align-items: center; gap: 24px; padding-top: 14px; padding-bottom: 14px; flex-wrap: wrap; }
+.brand { color: #fff; font-size: 20px; text-decoration: none; }
+.brand strong { color: #e0b27a; }
+.nav { display: flex; gap: 16px; flex-wrap: wrap; }
+.nav-link { color: #f4f1ea; text-decoration: none; }
+.nav-link:hover, .nav-link.ativo { text-decoration: underline; }
+.page { padding-top: 24px; padding-bottom: 40px; }
+.page-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.page-title { margin: 0; }
+.page-subtitle { color: #666; margin: 4px 0 16px; }
+.card { background: #fff; border-radius: 8px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+.table-wrapper { overflow-x: auto; }
+.tabela { width: 100%; border-collapse: collapse; }
+.tabela th, .tabela td { padding: 10px; text-align: left; border-bottom: 1px solid #eee; }
+.tabela th { background: #e6dfd0; }
+.col-acoes { width: 160px; }
+.badge { background: #e6dfd0; padding: 2px 8px; border-radius: 10px; font-size: 13px; }
+.btn { display: inline-block; padding: 8px 14px; border: 0; border-radius: 6px; text-decoration: none; cursor: pointer; font-size: 14px; }
+.btn-primary { background: var(--dourado); color: #fff; }
+.btn-secondary { background: #888; color: #fff; }
+.btn-danger { background: var(--perigo); color: #fff; }
+.btn-sm { padding: 4px 10px; font-size: 13px; }
+.form-card { max-width: 560px; }
+.form-group { margin-bottom: 14px; }
+.form-group label { display: block; margin-bottom: 4px; font-weight: bold; }
+.form-group input, .form-group select, .form-group textarea { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; }
+.errorlist { margin: 4px 0 0; padding: 0; list-style: none; color: var(--perigo); font-size: 13px; }
+.form-actions { display: flex; gap: 8px; margin-top: 16px; }
+.vazio { text-align: center; color: #777; }
+.atalhos { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+.footer { text-align: center; color: #777; padding: 20px; font-size: 13px; }

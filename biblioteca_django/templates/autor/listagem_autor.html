@@ -1,0 +1,32 @@
+{% extends "global/base.html" %}
+{% block content %}
+<main class="container page">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Listagem de autores</h1>
+      <p class="page-subtitle">Gerencie os autores cadastrados.</p>
+    </div>
+    <a href="{% url 'acervo:autor-create' %}" class="btn btn-primary">+ Novo</a>
+  </div>
+  <section class="card">
+    <div class="table-wrapper">
+      <table class="tabela">
+        <thead><tr><th>Nome</th><th>Nacionalidade</th><th class="col-acoes">Ações</th></tr></thead>
+        <tbody>
+          {% for item in autores %}
+          <tr>
+            <td>{{ item.nome }}</td><td>{{ item.nacionalidade }}</td>
+            <td class="col-acoes">
+              <a href="{% url 'acervo:autor-update' item.pk %}" class="btn btn-primary btn-sm">Editar</a>
+              <a href="{% url 'acervo:autor-delete' item.pk %}" class="btn btn-danger btn-sm">Excluir</a>
+            </td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="3" class="vazio">Nada cadastrado ainda.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+{% endblock %}

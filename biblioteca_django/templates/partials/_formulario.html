@@ -1,0 +1,15 @@
+<form method="post">
+  {% csrf_token %}
+  {% for campo in form %}
+  <div class="form-group">
+    <label for="{{ campo.id_for_label }}">{{ campo.label }}</label>
+    {{ campo }}
+    {{ campo.errors }}
+  </div>
+  {% endfor %}
+  {{ form.non_field_errors }}
+  <div class="form-actions">
+    <a href="{% url url_voltar %}" class="btn btn-secondary">Voltar</a>
+    <button type="submit" class="btn btn-primary">Salvar</button>
+  </div>
+</form>
